@@ -1,0 +1,161 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Raleway', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+/* Optional helper class if you want Playfair Display on your Navbar logo or accents */
+.font-brand {
+  font-family: 'Playfair Display', serif;
+}
+
+
+@keyframes heroCursorBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.hero-type-cursor {
+  display: inline-block;
+  margin-left: 2px;
+  animation: heroCursorBlink 0.9s infinite;
+}
+
+@keyframes heroCursorBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.hero-type-cursor {
+  display: inline-block;
+  margin-left: 2px;
+  animation: heroCursorBlink 0.9s infinite;
+}
+
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-white text-slate-800 antialiased;
+  }
+}
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-up {
+  opacity: 0;
+  animation: fadeInUp 0.7s ease-out forwards;
+}
+
+.delay-1 {
+  animation-delay: 0.2s;
+}
+
+.delay-2 {
+  animation-delay: 0.4s;
+}
+/* 1. Fade (3s) */
+@keyframes paintFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.anim-fade {
+  animation: paintFadeIn 3s ease-in-out forwards;
+}
+
+/* 2. Zoom (3s) */
+@keyframes paintZoomIn {
+  from { opacity: 0; transform: scale(1.14); }
+  to { opacity: 1; transform: scale(1); }
+}
+.anim-zoom {
+  animation: paintZoomIn 3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* 3. Slide (3s) */
+@keyframes paintSlideIn {
+  from { opacity: 0.25; transform: translateX(22%); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.anim-slide {
+  animation: paintSlideIn 3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* 4. Flip (3s) */
+@keyframes paintFlipIn {
+  from { opacity: 0; transform: perspective(900px) rotateY(65deg); }
+  to { opacity: 1; transform: perspective(900px) rotateY(0deg); }
+}
+.anim-flip {
+  animation: paintFlipIn 3s ease-in-out forwards;
+  backface-visibility: hidden;
+}
+
+/* 5. Parallax (3s) */
+@keyframes paintParallaxIn {
+  from { opacity: 0; transform: translateY(14%) scale(1.1); }
+  to { opacity: 1; transform: translateY(0) scale(1.03); }
+}
+.anim-parallax {
+  animation: paintParallaxIn 3s ease-out forwards;
+}
+
+/* 6. Liquid (3s) */
+@keyframes paintLiquidIn {
+  0% {
+    opacity: 0;
+    transform: scale(1.1) skewY(3deg);
+    border-radius: 28% 72% 65% 35% / 40% 35% 65% 60%;
+  }
+  65% {
+    opacity: 1;
+    border-radius: 58% 42% 38% 62% / 55% 60% 40% 45%;
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) skewY(0deg);
+    border-radius: 0;
+  }
+}
+.anim-liquid {
+  animation: paintLiquidIn 3s ease-in-out forwards;
+}
+
+/* 7. Color transition (3s) */
+@keyframes paintColorIn {
+  0% { opacity: 0.35; filter: hue-rotate(50deg) saturate(1.5) contrast(1.08); }
+  100% { opacity: 1; filter: hue-rotate(0deg) saturate(1) contrast(1); }
+}
+.anim-color {
+  animation: paintColorIn 3s ease-in-out forwards;
+}
+
+/* 8. Glitch (3s, smoothed out) */
+@keyframes paintGlitchIn {
+  0% { opacity: 0; transform: translate(-8px, 0); clip-path: inset(12% 0 65% 0); }
+  20% { opacity: 0.9; transform: translate(6px, -2px); clip-path: inset(55% 0 12% 0); }
+  45% { transform: translate(-4px, 2px); clip-path: inset(25% 0 35% 0); }
+  70% { transform: translate(2px, 0); clip-path: inset(8% 0 75% 0); }
+  100% { opacity: 1; transform: translate(0, 0); clip-path: inset(0 0 0 0); }
+}
+.anim-glitch {
+  animation: paintGlitchIn 3s ease-out forwards;
+}
